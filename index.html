@@ -113,6 +113,11 @@ html,body{height:100%;overflow:hidden}
 .btag{font-size:11.5px;padding:2px 10px;border-radius:20px;background:rgba(123,92,255,.11);border:1px solid rgba(123,92,255,.30);color:#A48EFF;line-height:1.7;transition:transform .25s,background .25s}
 .btag:hover{transform:translateY(-2px);background:rgba(123,92,255,.22)}
 .btag.c{background:rgba(0,217,232,.10);border-color:rgba(0,217,232,.30);color:#54E5EF}
+/* 彩虹流动边框（仅「关于我」下方的标签） */
+.btag.rbow{position:relative;color:#D8CFFF;border:1px solid transparent;background-image:linear-gradient(rgba(14,12,24,.95),rgba(14,12,24,.95)),linear-gradient(90deg,#00D9E8,#7B5CFF,#FF6B9D,#FFD166,#00D9E8);background-origin:border-box;background-clip:padding-box,border-box;background-size:100% 100%,300% 100%;animation:rbow 4s linear infinite}
+.btag.rbow:nth-child(2){animation-delay:-1.3s}
+.btag.rbow:nth-child(3){animation-delay:-2.6s}
+@keyframes rbow{0%{background-position:0 0,0% 50%}100%{background-position:0 0,300% 50%}}
 .bhint{background:linear-gradient(135deg,rgba(123,92,255,.11),rgba(0,217,232,.05));border:1px solid rgba(123,92,255,.24);border-radius:16px;padding:18px 22px;margin:14px 0 24px;font-size:13px;color:#b9b3d0;line-height:1.9}
 .bhint strong{color:var(--btxt);display:block;margin-bottom:6px}
 .bhint .li{color:#8C86A8}
@@ -255,7 +260,7 @@ html,body{height:100%;overflow:hidden}
         <div class="brow"><span class="k">服务器</span><span class="v">一个普通玩家</span></div>
         <div class="brow"><span class="k">状态</span><span class="v">偶尔在线，日常上学</span></div>
       </div>
-      <div class="btags"><span class="btag c">Minecraft</span><span class="btag">AI Developer</span><span class="btag">168</span></div>
+      <div class="btags"><span class="btag rbow">Minecraft</span><span class="btag rbow">AI Developer</span><span class="btag rbow">168</span></div>
     </div>
     <div class="bcard">
       <h2><span>💡☝🏻🤓 🔨🙀</span>我在做什么</h2>
@@ -648,5 +653,6 @@ try {
     navigator.serviceWorker.register('/sw.js').catch(function(){});
   }
 })();
+
 </script>
 </body></html>
